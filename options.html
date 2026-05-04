@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LENS.AI — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="logo-group">
+        <span class="logo" aria-hidden="true">◈</span>
+        <div>
+          <h1 class="app-name">LENS<span class="accent">.AI</span></h1>
+          <p class="app-sub">AI Page Summarizer — Settings</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="settings-card">
+
+      <!-- ── Provider ─────────────────────────────── -->
+      <section class="section">
+        <h2 class="section-title">AI Provider</h2>
+        <p class="section-desc">Select your AI provider. Your API key is stored locally in Chrome's encrypted storage and never leaves your browser except in direct API requests.</p>
+
+        <div class="provider-grid">
+          <label class="provider-card" tabindex="0">
+            <input type="radio" name="provider" value="anthropic" />
+            <div class="provider-inner">
+              <span class="provider-icon">◈</span>
+              <span class="provider-name">Anthropic</span>
+              <span class="provider-model">Claude</span>
+            </div>
+          </label>
+          <label class="provider-card" tabindex="0">
+            <input type="radio" name="provider" value="openai" />
+            <div class="provider-inner">
+              <span class="provider-icon">◯</span>
+              <span class="provider-name">OpenAI</span>
+              <span class="provider-model">GPT-4o mini</span>
+            </div>
+          </label>
+          <label class="provider-card" tabindex="0">
+            <input type="radio" name="provider" value="gemini" />
+            <div class="provider-inner">
+              <span class="provider-icon">◇</span>
+              <span class="provider-name">Google</span>
+              <span class="provider-model">Gemini Flash</span>
+            </div>
+          </label>
+          <label class="provider-card" tabindex="0">
+            <input type="radio" name="provider" value="groq" />
+            <div class="provider-inner">
+              <span class="provider-icon">▢</span>
+              <span class="provider-name">Groq</span>
+              <span class="provider-model">Llama3.1 8B</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- ── API Key ─────────────────────────────── -->
+      <section class="section">
+        <h2 class="section-title">API Key</h2>
+        <p class="section-desc" id="apiKeyDesc">
+          Get your API key from the provider's dashboard.
+          <a class="link" href="#" id="apiKeyLink" target="_blank">Get key →</a>
+        </p>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="apiKey"
+              class="text-input"
+              placeholder="Paste your API key here…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="reveal-btn" id="revealBtn" title="Toggle key visibility" aria-label="Show/hide API key">
+              <svg id="eyeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <div class="key-status" id="keyStatus" hidden></div>
+        </div>
+      </section>
+
+      <!-- ── Model ──────────────────────────────── -->
+      <section class="section">
+        <h2 class="section-title">Model <span class="optional">optional</span></h2>
+        <p class="section-desc">Override the default model for your provider.</p>
+        <input
+          type="text"
+          id="model"
+          class="text-input"
+          placeholder="Leave blank for default"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p class="model-hint" id="modelHint"></p>
+      </section>
+
+      <!-- ── Cache ──────────────────────────────── -->
+      <section class="section">
+        <h2 class="section-title">Cache</h2>
+        <p class="section-desc">Summaries are cached for 30 minutes per URL to avoid redundant API calls.</p>
+        <button class="btn-ghost" id="clearCacheBtn">
+          Clear all cached summaries
+        </button>
+        <p class="cache-status" id="cacheStatus" hidden></p>
+      </section>
+
+      <!-- ── Save ───────────────────────────────── -->
+      <div class="save-row">
+        <p class="save-msg" id="saveMsg" hidden></p>
+        <button class="btn-primary" id="saveBtn">Save Settings</button>
+      </div>
+
+    </main>
+
+    <footer class="page-footer">
+      <p>API keys are stored in <code>chrome.storage.sync</code> — encrypted, local, private.</p>
+      <p>No data is collected. No telemetry. Open source.</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
